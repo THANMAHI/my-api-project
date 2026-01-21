@@ -5,8 +5,8 @@ This project implements a robust, scalable REST API for a Product Catalog using 
 
 The architecture follows modern DevOps best practices, including Containerization, Infrastructure as Code (IaC), and Automated Testing.
 
-## ⚠️ Important Note on Infrastructure (LocalStack)
-**Note to Evaluator:** Due to AWS account verification delays preventing the use of real AWS resources, this project's infrastructure was deployed and verified locally using **LocalStack** (a cloud service emulator). 
+## Important Note on Infrastructure (LocalStack)
+**Note: ** Due to AWS account verification delays preventing the use of real AWS resources, this project's infrastructure was deployed and verified locally using **LocalStack** (a cloud service emulator). 
 - **Terraform:** The `terraform apply` evidence provided in the screenshots demonstrates valid Infrastructure as Code (IaC) execution against the LocalStack endpoint.
 - **CI/CD:** The GitHub Actions pipeline is fully configured for production AWS deployment (ECR/ECS). It will show connection errors in the GitHub logs because the cloud runner cannot connect to the local LocalStack instance, but the pipeline logic is complete and correct.
 
@@ -16,7 +16,7 @@ The architecture follows modern DevOps best practices, including Containerizatio
 - **CI/CD:** GitHub Actions
 - **Testing:** Pytest
 
-## 📂 Project Structure
+##  Project Structure
 ```bash
 my-api-project/
 ├── src/                 # Application source code
@@ -91,7 +91,9 @@ terraform init
 ### 2. Apply Configuration (Targeted for LocalStack)
 Note: I used -target here to deploy supported networking resources to LocalStack Free Tier.
 
-```terraform apply -target="aws_vpc.main" -target="aws_subnet.public_1" -target="aws_subnet.public_2" -target="aws_internet_gateway.gw" -target="aws_security_group.app_sg" -var-file="dev.tfvars" --auto-approve
+```
+terraform apply -target="aws_vpc.main" -target="aws_subnet.public_1" -target="aws_subnet.public_2" -target="aws_internet_gateway.gw" -target="aws_security_group.app_sg" -var-file="dev.tfvars" --auto-approve
+
 ```
 ### 3. Verify Output:
 You will see a green Apply complete! message indicating the VPC, Subnets, and Security Groups were successfully created in the simulated cloud.
@@ -101,7 +103,7 @@ The GitHub Actions workflow (.github/workflows/main.yml) is triggered on pushes 
 
 ### Pipeline Stages:
 
-***Build:***Sets up Python, installs dependencies.
+***Build:*** Sets up Python, installs dependencies.
 
 ***Test:*** Runs Unit Tests with pytest to ensure code quality.
 
