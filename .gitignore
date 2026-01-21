@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment Variables (Secrets)
+.env
+
+# Terraform (The heavy stuff we want to ignore)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.exe
+terraform.exe
+terraform/terraform.exe
+terraform/.terraform
+
+# IDE
+.vscode/

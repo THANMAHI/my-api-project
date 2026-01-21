@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # 1. The Database Service
+  db:
+    image: postgres:13-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: app_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  # 2. Your API Service
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      # This points to the 'db' service defined above, NOT localhost
+      DATABASE_URL: postgresql://postgres:password@db:5432/app_db
+    # This command waits for the DB to start, creates tables, and then starts the app
+    command: >
+      sh -c "python -c 'from src.database import create_db_and_tables; create_db_and_tables()' &&
+             uvicorn src.main:app --host 0.0.0.0 --port 8000"
+  
+
+  localstack:
+    image: localstack/localstack
+    ports:
+      - "4566:4566"            # The main port for all fake AWS services
+      - "4510-4559:4510-4559"  # External service ports
+    environment:
+      - SERVICES=ec2,ecs,ecr,rds,iam,sts,ssm,cloudwatch  # Services we need
+      - DEBUG=1
+    volumes:
+      - "./volume:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+volumes:
+  db-data:

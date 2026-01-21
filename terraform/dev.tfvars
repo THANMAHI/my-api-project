@@ -1,0 +1,5 @@
+aws_region   = "us-east-1"
+project_name = "my-api-project"
+db_username  = "admin"
+db_password  = "StrongPass123!"
+db_name      = "appdb"
